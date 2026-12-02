@@ -3,8 +3,8 @@
 # Cách dùng: ./deploy.sh [tag]   (mặc định: git short SHA hoặc timestamp)
 set -euo pipefail
 
-PROJECT=ai5gd2n02
-PORT=18088
+PROJECT=ai5gd2n08
+PORT=18092
 cd "$(dirname "$0")"
 
 [ -f .env ] || { echo "Thiếu file .env (copy từ .env.example)"; exit 1; }

@@ -27,7 +27,7 @@ async function initDb() {
 
 // Liveness: app còn sống -> 200
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", service: "ai5gd2n02-app", version: APP_VERSION });
+  res.json({ status: "ok", service: "ai5gd2n08-app", version: APP_VERSION });
 });
 
 // Readiness: kết nối DB được -> 200, không được -> 503

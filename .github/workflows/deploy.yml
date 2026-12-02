@@ -1,4 +1,4 @@
-name: ci-cd-ai5gd2n02
+name: ci-cd-ai5gd2n08
 
 on:
   push:
@@ -39,11 +39,11 @@ jobs:
 
       - name: Integration test qua Nginx
         run: |
-          curl -fsS http://127.0.0.1:18088/api/health
-          curl -fsS http://127.0.0.1:18088/api/db-check
+          curl -fsS http://127.0.0.1:18092/api/health
+          curl -fsS http://127.0.0.1:18092/api/db-check
           curl -fsS -X POST -H 'Content-Type: application/json' \
-               -d '{"content":"ci-test"}' http://127.0.0.1:18088/api/notes
-          curl -fsS http://127.0.0.1:18088/api/notes | grep -q ci-test
+               -d '{"content":"ci-test"}' http://127.0.0.1:18092/api/notes
+          curl -fsS http://127.0.0.1:18092/api/notes | grep -q ci-test
 
       - name: Logs khi lỗi
         if: failure()
@@ -60,7 +60,7 @@ jobs:
     timeout-minutes: 15
     environment: production
     concurrency:
-      group: deploy-ai5gd2n02
+      group: deploy-ai5gd2n08
       cancel-in-progress: false
     env:
       SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -77,12 +77,12 @@ jobs:
       - name: Deploy + verify (rollback nằm trong deploy.sh)
         run: |
           ssh "$SSH_USER@$SSH_HOST" \
-            "cd /srv/ai5_gd2/n02_vietanh && git fetch origin && git checkout --detach $DEPLOY_SHA && ./deploy.sh ${DEPLOY_SHA:0:7}"
+            "cd /srv/ai5_gd2/n08_vietanh && git fetch origin && git checkout --detach $DEPLOY_SHA && ./deploy.sh ${DEPLOY_SHA:0:7}"
 
       - name: Verify sau deploy
         run: |
           ssh "$SSH_USER@$SSH_HOST" \
-            "curl -fsS http://127.0.0.1:18088/api/health && curl -fsS http://127.0.0.1:18088/api/db-check"
+            "curl -fsS http://127.0.0.1:18092/api/health && curl -fsS http://127.0.0.1:18092/api/db-check"
 
       - name: Xóa key
         if: always()

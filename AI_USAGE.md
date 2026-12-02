@@ -1,4 +1,4 @@
-# Nhật ký sử dụng AI – n02 Việt Anh
+# Nhật ký sử dụng AI – n08 Việt Anh
 
 | Thời điểm | Công cụ | Đã hỏi gì | AI đưa ra gì | Mình đã kiểm chứng / chỉnh sửa gì |
 |---|---|---|---|---|
